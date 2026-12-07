@@ -12,15 +12,48 @@
     <script src="https://www.gstatic.com/charts/loader.js"></script>
 
     <style>
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: Calibri, Arial, sans-serif;
-            background-color: #f5f5f5;
             margin: 20px;
             text-align: center;
+
+            background: linear-gradient(
+                135deg,
+                #0f172a 0%,
+                #1e40af 50%,
+                #7dd3fc 100%
+            );
+
+            background-attachment: fixed;
+        }
+
+        .navbar {
+            background-color: rgba(0,51,102,0.95);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 20px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .navbar a:hover {
+            background-color: #0059b3;
+            border-radius: 5px;
         }
 
         h1 {
-            color: #003366;
+            color: white;
         }
 
         h2 {
@@ -31,22 +64,26 @@
             color: #003366;
         }
 
+        .section {
+            max-width: 1000px;
+            margin: 40px auto;
+            background: rgba(255,255,255,0.95);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
         p {
-            max-width: 900px;
-            margin: auto;
             text-align: justify;
             line-height: 1.6;
-            padding-bottom: 10px;
         }
 
         table {
-            width: 90%;
-            margin: auto;
+            width: 100%;
             border-collapse: collapse;
         }
 
-        th,
-        td {
+        th, td {
             border: 1px solid #cccccc;
             padding: 10px;
         }
@@ -57,82 +94,38 @@
         }
 
         tr:nth-child(even) {
-            background-color: #e6e6e6;
-        }
-
-        .section {
-            margin-top: 40px;
+            background-color: #eeeeee;
         }
 
         img {
             max-width: 100%;
-            height: auto;
+            border-radius: 12px;
         }
 
-        #chart_div {
-            margin: auto;
-        }
-        html {
-    scroll-behavior: smooth;
-}
-
-.navbar {
-    background-color: #003366;
-    padding: 15px;
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.navbar a {
-    color: white;
-    text-decoration: none;
-    padding: 12px 20px;
-    font-weight: bold;
-    display: inline-block;
-}
-
-.navbar a:hover {
-    background-color: #0059b3;
-    border-radius: 5px;
-}
-        .navbar {
-    background-color: #003366;
-    overflow: hidden;
-    text-align: center;
-    padding: 12px;
-    margin-bottom: 20px;
-}
-
-.navbar a {
-    color: white;
-    text-decoration: none;
-    padding: 14px 18px;
-    font-weight: bold;
-}
-
-.navbar a:hover {
-    background-color: #0059b3;
-    border-radius: 4px;
-}
     </style>
 </head>
 
 <body>
 
-    <img src="WebBanner2026.png" alt="Conference Banner" width="900">
+    <div class="navbar">
+        <a href="#abstract">Abstract</a>
+        <a href="#introduction">Introduction</a>
+        <a href="#discussion">Discussion</a>
+        <a href="#conclusion">Conclusion</a>
+        <a href="#references">References</a>
+        <a href="#chart">Chart</a>
+        <a href="#statistics">Statistics</a>
+    </div>
+
+    <img src="WebBanner2026.png" alt="Conference Banner">
 
     <h1>ENG0018 Computer Laboratory 2026/27</h1>
 
-    <h2>Student URN: 123456</h2>
-
-    <hr>
-
-    <h2>Conference Paper: Engineering Behind Ice Axes in Mountaineering</h2>
-
-    <hr>
+    <h1>Engineering Behind Ice Axes in Mountaineering</h1>
 
     <div class="section">
-        <h2>Abstract</h2>
+
+        <h2 id="abstract">Abstract</h2>
 
         <p>
             This conference project discusses the engineering behind modern
@@ -142,10 +135,12 @@
             engineers balance strength, durability and weight to improve
             a climber's safety and performance.
         </p>
+
     </div>
 
     <div class="section">
-        <h2>Introduction</h2>
+
+        <h2 id="introduction">Introduction</h2>
 
         <p>
             An ice axe is an essential piece of mountaineering equipment
@@ -153,15 +148,14 @@
             and self-arrest. Modern ice axes have advanced significantly
             since their wooden predecessors, evolving to use lightweight
             metal alloys and specialised geometry to ensure safety in
-            extreme conditions. The engineering behind these tools is
-            particularly important because failure in alpine environments
-            can lead to serious consequences.
+            extreme conditions.
         </p>
+
     </div>
 
     <div class="section">
 
-        <h2>Discussion</h2>
+        <h2 id="discussion">Discussion</h2>
 
         <h3>Material Selection</h3>
 
@@ -169,52 +163,49 @@
             The primary challenge when designing modern ice axes is
             achieving a high strength-to-weight ratio. Mountaineers often
             carry equipment over great distances and significant elevations,
-            so reducing the overall weight is essential to conserve energy
-            and prevent fatigue.
+            so reducing weight is essential.
         </p>
 
         <p>
-            Modern ice axes often use 7075 aluminium alloy for the shaft
-            and heat-treated steel for the pick and head. The material has
-            a density of approximately 2700 kg/m³, making it significantly
-            lighter than steel whilst still providing suitable strength.
+            Modern ice axes commonly use 7075 aluminium alloy for the shaft
+            and heat-treated steel for the pick and head. Aluminium offers
+            a low density with suitable strength, while steel provides
+            hardness and wear resistance.
         </p>
 
         <h3>Geometry</h3>
 
         <p>
-            The geometry of an ice axe is also highly important.
-            Traditional ice axes used straight shaft designs; however,
-            many modern models incorporate a curved upper section.
-        </p>
-
-        <p>
-            The curved section provides additional clearance when climbing
-            steep ice, whilst the straighter lower section improves
-            penetration into snow and efficiency during self-arrest.
+            Traditional ice axes used straight shafts. Modern designs often
+            include a curved upper section, improving clearance during
+            steep climbing whilst maintaining efficiency during self-arrest.
         </p>
 
     </div>
 
     <div class="section">
-        <h2>Conclusion</h2>
+
+        <h2 id="conclusion">Conclusion</h2>
 
         <p>
             Modern ice axes are highly engineered pieces of mountaineering
             equipment designed to maximise safety, durability and
             performance. Careful material selection and geometric design
-            have allowed engineers to develop lightweight equipment capable
-            of performing reliably in demanding alpine environments.
+            allow engineers to develop reliable tools for alpine
+            environments.
         </p>
+
     </div>
 
     <div class="section">
-        <h2>References</h2>
+
+        <h2 id="references">References</h2>
 
         <table>
+
             <tr>
                 <th>Reference</th>
-                <th>Link</th>
+                <th>Website</th>
             </tr>
 
             <tr>
@@ -243,63 +234,78 @@
                     </a>
                 </td>
             </tr>
+
         </table>
+
     </div>
 
     <div class="section">
-        <h2>Material Density Comparison</h2>
-        <div id="chart_div" style="width:900px;height:500px;"></div>
+
+        <h2 id="chart">Material Density Comparison</h2>
+
+        <div id="chart_div" style="width:100%; height:500px;"></div>
+
     </div>
 
     <div class="section">
+
         <h2>Submission Timestamp</h2>
+
         <p id="timestamp"></p>
+
     </div>
 
     <div class="section">
-        <h2>Document Statistics</h2>
+
+        <h2 id="statistics">Document Statistics</h2>
+
         <p id="wordcount"></p>
+
     </div>
 
     <script>
+
         google.charts.load('current', {
-            packages: ['corechart']
+            packages:['corechart']
         });
 
         google.charts.setOnLoadCallback(drawChart);
 
         function drawChart() {
 
-            var data = google.visualization.arrayToDataTable([
-                ['Material', 'Density (kg/m³)'],
-                ['7075 Aluminium', 2700],
-                ['Heat Treated Steel', 7850]
-            ]);
+            var data =
+                google.visualization.arrayToDataTable([
+                    ['Material', 'Density (kg/m³)'],
+                    ['7075 Aluminium', 2700],
+                    ['Heat Treated Steel', 7850]
+                ]);
 
             var options = {
                 title: 'Density of Materials Used in Ice Axes',
                 colors: ['#0059b3'],
-                legend: {
-                    position: 'none'
-                }
+                legend: { position: 'none' }
             };
 
-            var chart = new google.visualization.ColumnChart(
-                document.getElementById('chart_div'));
+            var chart =
+                new google.visualization.ColumnChart(
+                    document.getElementById('chart_div')
+                );
 
             chart.draw(data, options);
         }
 
         document.getElementById("timestamp").innerHTML =
-            "Page accessed on: " + new Date().toLocaleString();
+            "Page loaded: " + new Date().toLocaleString();
 
         var text = document.body.innerText;
         var words = text.trim().split(/\s+/).length;
 
         document.getElementById("wordcount").innerHTML =
             "Document Word Count: " + words;
+
     </script>
 
 </body>
+
 
 </html>
