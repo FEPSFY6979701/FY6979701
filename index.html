@@ -9,6 +9,8 @@
 
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
 
+    <script src="https://www.gstatic.com/charts/loader.js"></script>
+
     <style>
         body {
             font-family: Calibri, Arial, sans-serif;
@@ -37,6 +39,27 @@
             padding-bottom: 10px;
         }
 
+        table {
+            width: 90%;
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        th,
+        td {
+            border: 1px solid #cccccc;
+            padding: 10px;
+        }
+
+        th {
+            background-color: #003366;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #e6e6e6;
+        }
+
         .section {
             margin-top: 40px;
         }
@@ -45,12 +68,16 @@
             max-width: 100%;
             height: auto;
         }
+
+        #chart_div {
+            margin: auto;
+        }
     </style>
 </head>
 
 <body>
 
-    <img src="webbanner.png" alt="Conference Banner">
+    <img src="webbanner.png" alt="Conference Banner" width="900">
 
     <h1>ENG0018 Computer Laboratory 2026/27</h1>
 
@@ -101,35 +128,14 @@
             achieving a high strength-to-weight ratio. Mountaineers often
             carry equipment over great distances and significant elevations,
             so reducing the overall weight is essential to conserve energy
-            and prevent fatigue. However, the tool must also withstand
-            substantial loads during activities such as self-arrest,
-            climbing and anchoring.
+            and prevent fatigue.
         </p>
 
         <p>
-            For this reason, modern ice axes often use materials such as
-            7075 aluminium alloy for the shaft and heat-treated steel for
-            the pick and head. Manufacturers such as Petzl specify 7075
-            aluminium because it combines relatively high strength with low
-            density. The material has a density of approximately
-            2700 kg/m³, making it significantly lighter than steel while
-            still providing suitable strength.
-        </p>
-
-        <p>
-            From an engineering perspective, this demonstrates the
-            importance of the strength-to-weight ratio. Although aluminium
-            possesses lower strength than many steels, its lower density
-            allows engineers to design efficient structures while keeping
-            equipment lightweight for users.
-        </p>
-
-        <p>
-            Steel is used for the pick because it experiences concentrated
-            forces when striking ice. The pick must resist deformation and
-            wear while maintaining a sharp profile. Heat-treated steel
-            improves hardness and durability, making it a superior choice
-            for components that experience repeated impact loading.
+            Modern ice axes often use 7075 aluminium alloy for the shaft
+            and heat-treated steel for the pick and head. The material has
+            a density of approximately 2700 kg/m³, making it significantly
+            lighter than steel whilst still providing suitable strength.
         </p>
 
         <h3>Geometry</h3>
@@ -137,46 +143,120 @@
         <p>
             The geometry of an ice axe is also highly important.
             Traditional ice axes used straight shaft designs; however,
-            many modern models incorporate a curved upper section, as seen
-            in products manufactured by companies such as Petzl.
+            many modern models incorporate a curved upper section.
         </p>
 
         <p>
-            According to the manufacturer, the curved section provides
-            additional clearance when climbing steep ice, while the
-            straighter lower section improves penetration into snow.
-            A curved shaft also improves ergonomics by reducing the
-            likelihood of the user's hand striking the ice surface during
-            climbing.
-        </p>
-
-        <p>
-            Meanwhile, the straight lower section allows forces to be
-            transferred efficiently into the snow during self-arrest and
-            anchoring. This combination of curved and straight geometry
-            demonstrates how engineering design is used to optimise both
-            climbing performance and safety.
+            The curved section provides additional clearance when climbing
+            steep ice, whilst the straighter lower section improves
+            penetration into snow and efficiency during self-arrest.
         </p>
 
     </div>
 
     <div class="section">
-
         <h2>Conclusion</h2>
 
         <p>
             Modern ice axes are highly engineered pieces of mountaineering
             equipment designed to maximise safety, durability and
-            performance. Through the careful selection of materials and
-            optimised geometric design, engineers are able to create tools
-            that are lightweight while remaining capable of withstanding
-            demanding alpine conditions. The development of modern ice axes
-            demonstrates the importance of engineering principles in
-            improving the safety and effectiveness of mountaineering
-            equipment.
+            performance. Careful material selection and geometric design
+            have allowed engineers to develop lightweight equipment capable
+            of performing reliably in demanding alpine environments.
         </p>
-
     </div>
+
+    <div class="section">
+        <h2>References</h2>
+
+        <table>
+            <tr>
+                <th>Reference</th>
+                <th>Link</th>
+            </tr>
+
+            <tr>
+                <td>Petzl Ice Axes</td>
+                <td>
+                    <a href="https://www.petzl.com/GB/en/Sport/Ice-Axes" target="_blank">
+                        Visit Petzl
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>British Mountaineering Council</td>
+                <td>
+                    <a href="https://www.thebmc.co.uk" target="_blank">
+                        Visit BMC
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>UIAA Safety Standards</td>
+                <td>
+                    <a href="https://www.theuiaa.org" target="_blank">
+                        Visit UIAA
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="section">
+        <h2>Material Density Comparison</h2>
+        <div id="chart_div" style="width:900px;height:500px;"></div>
+    </div>
+
+    <div class="section">
+        <h2>Submission Timestamp</h2>
+        <p id="timestamp"></p>
+    </div>
+
+    <div class="section">
+        <h2>Document Statistics</h2>
+        <p id="wordcount"></p>
+    </div>
+
+    <script>
+        google.charts.load('current', {
+            packages: ['corechart']
+        });
+
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+
+            var data = google.visualization.arrayToDataTable([
+                ['Material', 'Density (kg/m³)'],
+                ['7075 Aluminium', 2700],
+                ['Heat Treated Steel', 7850]
+            ]);
+
+            var options = {
+                title: 'Density of Materials Used in Ice Axes',
+                colors: ['#0059b3'],
+                legend: {
+                    position: 'none'
+                }
+            };
+
+            var chart = new google.visualization.ColumnChart(
+                document.getElementById('chart_div'));
+
+            chart.draw(data, options);
+        }
+
+        document.getElementById("timestamp").innerHTML =
+            "Page accessed on: " + new Date().toLocaleString();
+
+        var text = document.body.innerText;
+        var words = text.trim().split(/\s+/).length;
+
+        document.getElementById("wordcount").innerHTML =
+            "Document Word Count: " + words;
+    </script>
 
 </body>
 
