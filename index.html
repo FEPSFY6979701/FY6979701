@@ -125,7 +125,7 @@
 
    
 
-   <div class="section">
+  <div class="section" id="abstract-section">
 
     <h2 id="abstract">Abstract</h2>
 
@@ -426,20 +426,20 @@
         document.getElementById("timestamp").innerHTML =
             "Page loaded: " + new Date().toLocaleString();
 
-        var totalText = document.body.innerText;
+      var totalText = document.body.innerText;
 var totalWords = totalText.trim().split(/\s+/).length;
 
-var abstractText = document
-    .getElementById("abstract-section")
-    .innerText;
+var words = totalWords;
 
-var abstractWords = abstractText.trim().split(/\s+/).length;
+var abstract = document.getElementById("abstract-section");
 
-var words = totalWords - abstractWords;
+if (abstract) {
+    var abstractWords = abstract.innerText.trim().split(/\s+/).length;
+    words = totalWords - abstractWords;
+}
 
 document.getElementById("wordcount").innerHTML =
     "Document Word Count (excluding Abstract): " + words;
-
 
     </script>
 
