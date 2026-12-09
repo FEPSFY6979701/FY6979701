@@ -426,11 +426,20 @@
         document.getElementById("timestamp").innerHTML =
             "Page loaded: " + new Date().toLocaleString();
 
-        var text = document.body.innerText;
-        var words = text.trim().split(/\s+/).length;
+        var totalText = document.body.innerText;
+var totalWords = totalText.trim().split(/\s+/).length;
 
-        document.getElementById("wordcount").innerHTML =
-            "Document Word Count: " + words;
+var abstractText = document
+    .getElementById("abstract-section")
+    .innerText;
+
+var abstractWords = abstractText.trim().split(/\s+/).length;
+
+var words = totalWords - abstractWords;
+
+document.getElementById("wordcount").innerHTML =
+    "Document Word Count (excluding Abstract): " + words;
+
 
     </script>
 
