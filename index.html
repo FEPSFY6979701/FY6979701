@@ -416,18 +416,21 @@
     document.getElementById("timestamp").innerHTML =
         "Page loaded: " + new Date().toLocaleString();
 
-    var totalText = document.body.innerText;
-    var totalWords = totalText.trim().split(/\s+/).length;
+ar totalText = document.body.innerText;
+var words = totalText.trim().split(/\s+/).length;
 
-    var words = totalWords;
+// Remove Abstract section words
+var abstract = document.getElementById("abstract-section");
+if (abstract) {
+    words -= abstract.innerText.trim().split(/\s+/).length;
+}
 
-    var abstract = document.getElementById("abstract-section");
-    if (abstract) {
-        var abstractWords =
-            abstract.innerText.trim().split(/\s+/).length;
-        words = totalWords - abstractWords;
-    }
+// Remove References section words
+var references = document.getElementById("references-section");
+if (references) {
+    words -= references.innerText.trim().split(/\s+/).length;
+}
 
-    document.getElementById("wordcount").innerHTML =
-        "Document Word Count: " + words;
+document.getElementById("wordcount").innerHTML =
+    "Document Word Count: " + words;
 </script>
