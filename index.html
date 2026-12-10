@@ -134,8 +134,8 @@
 
     <h2 id="abstract">Abstract</h2>
 
-    <p>
-        This conference project discusses the engineering behind modern ice
+    <p> 
+        In this conference project i will discusses the engineering behind modern ice
         axes. It will assess how material selection, geometry and safety
         standards contribute to the tool's reliability and performance in
         alpine environments. It also considers how engineers balance
@@ -372,89 +372,62 @@
 </div>
 
 <div class="section">
-
-    <h2 id="chart">Material Density Comparison</h2>
-
+    <h2 id="density-chart">Material Density Comparison</h2>
     <div id="chart_div" style="width:100%; height:500px;"></div>
-
 </div>
 
-    <div class="section">
+<div class="section">
+    <h2>Submission Timestamp</h2>
+    <p id="timestamp"></p>
+</div>
 
-        <h2 id="chart">Material Density Comparison</h2>
+<div class="section">
+    <h2 id="statistics">Document Statistics</h2>
+    <p id="wordcount"></p>
+</div>
 
-        <div id="chart_div" style="width:100%; height:500px;"></div>
+<script>
+    google.charts.load('current', {
+        packages: ['corechart']
+    });
 
-    </div>
+    google.charts.setOnLoadCallback(drawChart);
 
-    <div class="section">
+    function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+            ['Material', 'Density (kg/m³)'],
+            ['7075 Aluminium', 2700],
+            ['Heat Treated Steel', 7850]
+        ]);
 
-        <h2>Submission Timestamp</h2>
+        var options = {
+            title: 'Density of Materials Used in Ice Axes',
+            colors: ['#0059b3'],
+            legend: { position: 'none' }
+        };
 
-        <p id="timestamp"></p>
+        var chart = new google.visualization.ColumnChart(
+            document.getElementById('chart_div')
+        );
 
-    </div>
+        chart.draw(data, options);
+    }
 
-    <div class="section">
+    document.getElementById("timestamp").innerHTML =
+        "Page loaded: " + new Date().toLocaleString();
 
-        <h2 id="statistics">Document Statistics</h2>
+    var totalText = document.body.innerText;
+    var totalWords = totalText.trim().split(/\s+/).length;
 
-        <p id="wordcount"></p>
+    var words = totalWords;
 
-    </div>
+    var abstract = document.getElementById("abstract-section");
+    if (abstract) {
+        var abstractWords =
+            abstract.innerText.trim().split(/\s+/).length;
+        words = totalWords - abstractWords;
+    }
 
-    <script>
-
-        google.charts.load('current', {
-            packages:['corechart']
-        });
-
-        google.charts.setOnLoadCallback(drawChart);
-
-        function drawChart() {
-
-            var data =
-                google.visualization.arrayToDataTable([
-                    ['Material', 'Density (kg/m³)'],
-                    ['7075 Aluminium', 2700],
-                    ['Heat Treated Steel', 7850]
-                ]);
-
-            var options = {
-                title: 'Density of Materials Used in Ice Axes',
-                colors: ['#0059b3'],
-                legend: { position: 'none' }
-            };
-
-            var chart =
-                new google.visualization.ColumnChart(
-                    document.getElementById('chart_div')
-                );
-
-            chart.draw(data, options);
-        }
-
-        document.getElementById("timestamp").innerHTML =
-            "Page loaded: " + new Date().toLocaleString();
-
-      var totalText = document.body.innerText;
-var totalWords = totalText.trim().split(/\s+/).length;
-
-var words = totalWords;
-
-var abstract = document.getElementById("abstract-section");
-
-if (abstract) {
-    var abstractWords = abstract.innerText.trim().split(/\s+/).length;
-    words = totalWords - abstractWords;
-}
-
-document.getElementById("wordcount").innerHTML =
-    "Document Word Count: " + words;
-
-    </script>
-
-</body>
-
-
-</html>
+    document.getElementById("wordcount").innerHTML =
+        "Document Word Count: " + words;
+</script>
