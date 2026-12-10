@@ -124,7 +124,6 @@
 
 <h2>Student URN: 6979701</h2>
 
-    <h1>ENG0018 Computer Laboratory 2026/27</h1>
 
 
     <h1>Engineering Behind Ice Axes in Mountaineering</h1>
@@ -137,6 +136,8 @@
 
     <p>
         This conference project discusses the engineering behind modern ice
+    <p> 
+        In this conference project i will discusses the engineering behind modern ice
         axes. It will assess how material selection, geometry and safety
         standards contribute to the tool's reliability and performance in
         alpine environments. It also considers how engineers balance
@@ -376,6 +377,7 @@
 
     <h2 id="chart">Material Density Comparison</h2>
 
+    <h2 id="density-chart">Material Density Comparison</h2>
     <div id="chart_div" style="width:100%; height:500px;"></div>
 
 </div>
@@ -404,61 +406,101 @@
 
     </div>
 
+    <script>
+
+        google.charts.load('current', {
+            packages:['corechart']
+        });
+
+        google.charts.setOnLoadCallback(drawChart);
+
+        function drawChart() {
+
+            var data =
+                google.visualization.arrayToDataTable([
+                    ['Material', 'Density (kg/m³)'],
+                    ['7075 Aluminium', 2700],
+                    ['Heat Treated Steel', 7850]
+                ]);
+
+            var options = {
+                title: 'Density of Materials Used in Ice Axes',
+                colors: ['#0059b3'],
+                legend: { position: 'none' }
+            };
 <div class="section">
-    <h2 id="chart">Material Density Comparison</h2>
-    <div id="chart_div" style="width:100%; height:500px;"></div>
+    <h2>Submission Timestamp</h2>
+    <p id="timestamp"></p>
 </div>
 
-<script>
-google.charts.load('current', {
-    packages: ['corechart']
-});
+            var chart =
+                new google.visualization.ColumnChart(
+                    document.getElementById('chart_div')
+                );
+<div class="section">
+    <h2 id="statistics">Document Statistics</h2>
+    <p id="wordcount"></p>
+</div>
 
-google.charts.setOnLoadCallback(drawChart);
-
-function drawChart() {
-    const data = google.visualization.arrayToDataTable([
-        ['Material', 'Density (kg/m³)'],
-        ['7075 Aluminium', 2700],
-        ['Heat Treated Steel', 7850]
-    ]);
-
-    const options = {
-        title: 'Density of Materials Used in Ice Axes',
-        colors: ['#0059b3'],
-        legend: {
-            position: 'none'
+            chart.draw(data, options);
         }
-    };
+<script>
+    google.charts.load('current', {
+        packages: ['corechart']
+    });
 
-    const chart = new google.visualization.ColumnChart(
-        document.getElementById('chart_div')
-    );
-
-    chart.draw(data, options);
-}
-</script>
         document.getElementById("timestamp").innerHTML =
             "Page loaded: " + new Date().toLocaleString();
+    google.charts.setOnLoadCallback(drawChart);
 
       var totalText = document.body.innerText;
 var totalWords = totalText.trim().split(/\s+/).length;
+    function drawChart() {
+        var data = google.visualization.arrayToDataTable([
+            ['Material', 'Density (kg/m³)'],
+            ['7075 Aluminium', 2700],
+            ['Heat Treated Steel', 7850]
+        ]);
 
 var words = totalWords;
+        var options = {
+            title: 'Density of Materials Used in Ice Axes',
+            colors: ['#0059b3'],
+            legend: { position: 'none' }
+        };
 
 var abstract = document.getElementById("abstract-section");
+        var chart = new google.visualization.ColumnChart(
+            document.getElementById('chart_div')
+        );
 
 if (abstract) {
     var abstractWords = abstract.innerText.trim().split(/\s+/).length;
     words = totalWords - abstractWords;
 }
+        chart.draw(data, options);
+    }
 
 document.getElementById("wordcount").innerHTML =
     "Document Word Count: " + words;
+    document.getElementById("timestamp").innerHTML =
+        "Page loaded: " + new Date().toLocaleString();
 
     </script>
+    var totalText = document.body.innerText;
+    var totalWords = totalText.trim().split(/\s+/).length;
 
 </body>
+    var words = totalWords;
 
+    var abstract = document.getElementById("abstract-section");
+    if (abstract) {
+        var abstractWords =
+            abstract.innerText.trim().split(/\s+/).length;
+        words = totalWords - abstractWords;
+    }
 
 </html>
+    document.getElementById("wordcount").innerHTML =
+        "Document Word Count: " + words;
+</script>
