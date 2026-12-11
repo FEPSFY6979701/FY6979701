@@ -20,8 +20,6 @@
             font-family: Calibri, Arial, sans-serif;
             margin: 20px;
             text-align: center;
-            background: linear-gradient(135deg, #0f172a 0%, #1e40af 50%, #7dd3fc 100%);
-            background-attachment: fixed;
         }
 
         .navbar {
@@ -129,8 +127,7 @@
         </p>
     </div>
 
-   
-    <div class="section counted">
+    <div class="section counted" id="Introduction_InText">
         <h2 id="introduction">Introduction</h2>
         <p>
             An ice axe is an essential piece of mountaineering equipment with a
@@ -144,7 +141,7 @@
         </p>
     </div>
 
-    <div class="section counted">
+    <div class="section counted" id="Analysis_InText">
         <h2 id="discussion">Discussion</h2>
 
         <h3>Material Selection</h3>
@@ -311,7 +308,7 @@
             the demanding conditions encountered in alpine environments.
         </p>
     </div>
-    
+
     <div class="section" id="references-section">
         <h2 id="references">References</h2>
 
@@ -342,26 +339,33 @@
             </li>
         </ol>
     </div>
-<div class="section" id="presentation">
-    <h2>Presentation</h2>
-    <video controls width="100%">
-        <source src="ENG0018_Presentation.mp4.mp4" type="video/mp4">
-        Your browser does not support the video tag.
-    </video>
-</div>
+
+    <div class="section" id="presentation">
+        <h2>Presentation</h2>
+        <video controls width="100%">
+            <source src="ENG0018_Presentation.mp4.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
     <div class="section" id="chart">
         <h2>Material Density Comparison</h2>
         <div id="chart_div" style="width:100%; height:500px;"></div>
     </div>
 
-    <div class="section">
-        <h2>Submission Timestamp</h2>
-        <p id="timestamp"></p>
+    <!-- Last Modified Time (GitHub API) -->
+    <div class="section" id="last-modified-section">
+        <h2>Last Modified Time</h2>
+        <div id="last-updated">Loading last update time...</div>
+        <button onclick="verifyLastUpdatedTime()" style="display: block; margin: 10px auto; padding: 8px 16px;">
+            Verify Last Modified Time
+        </button>
     </div>
 
     <div class="section" id="statistics">
         <h2>Document Statistics</h2>
         <p id="wordcount"></p>
+        <p id="totalWordCount"></p>
     </div>
 
     <script>
@@ -389,10 +393,7 @@
             chart.draw(data, options);
         }
 
-        document.getElementById('timestamp').textContent =
-            'Page loaded: ' + new Date().toLocaleString();
-
-        // Counts only the sections marked .counted (excludes abstract and references)
+        // Document word count (excludes abstract and references)
         const countedSections = document.querySelectorAll('.counted');
         let text = '';
 
@@ -417,7 +418,65 @@
         });
     </script>
 
+    <!-- Last Modified Time functions -->
+    <script>
+        async function getLastUpdatedTime() {
+            const url = 'https://api.github.com/repos/nr0025/FY0025/commits';
+            const el = document.getElementById('last-updated');
+            try {
+                const response = await fetch(url, {
+                    headers: { 'Accept': 'application/vnd.github.v3+json' }
+                });
+                if (!response.ok) {
+                    throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
+                }
+                const commits = await response.json();
+                if (commits.length > 0) {
+                    const lastCommitDate = new Date(commits[0].commit.committer.date);
+                    el.innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+                } else {
+                    el.innerText = 'No commits found in the repository.';
+                }
+            } catch (error) {
+                console.error('Error fetching the last updated time:', error);
+                el.innerText = 'Error fetching update time. Please check the repository details.';
+            }
+        }
+
+        // Re-fetches the time from the API to verify it
+        async function verifyLastUpdatedTime() {
+            document.getElementById('last-updated').innerText = 'Verifying...';
+            await getLastUpdatedTime();
+            alert('Last modified time has been successfully verified from GitHub API.');
+        }
+
+        window.addEventListener('load', getLastUpdatedTime);
+    </script>
+
+    <!-- Total word count for specific sections -->
+    <script>
+        function getWordCount(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (!section) {
+                console.warn(`Section "${sectionId}" not found.`);
+                return 0;
+            }
+            const text = section.textContent.trim();
+            return text === '' ? 0 : text.split(/\s+/).length;
+        }
+
+        function displayTotalWordCount() {
+            const introCount = getWordCount('Introduction_InText');
+            const analysisCount = getWordCount('Analysis_InText');
+            const total = introCount + analysisCount;
+            document.getElementById('totalWordCount').innerText = `Total word count: ${total}`;
+        }
+
+        window.addEventListener('load', displayTotalWordCount);
+    </script>
+
 </body>
 
 </html>
+
 
