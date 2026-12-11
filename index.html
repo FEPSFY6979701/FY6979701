@@ -20,6 +20,8 @@
             font-family: Calibri, Arial, sans-serif;
             margin: 20px;
             text-align: center;
+            background: linear-gradient(135deg, #0f172a 0%, #1e40af 50%, #7dd3fc 100%);
+            background-attachment: fixed;
         }
 
         .navbar {
@@ -420,8 +422,11 @@
 
     <!-- Last Modified Time functions -->
     <script>
+        // Change this to your HTML file's exact name and path in the repository
+        const fileName = 'ENG0018.html';
+
         async function getLastUpdatedTime() {
-            const url = 'https://api.github.com/repos/nr0025/FY0025/commits';
+            const url = `https://api.github.com/repos/nr0025/FY0025/commits?path=${encodeURIComponent(fileName)}&per_page=1`;
             const el = document.getElementById('last-updated');
             try {
                 const response = await fetch(url, {
@@ -435,7 +440,7 @@
                     const lastCommitDate = new Date(commits[0].commit.committer.date);
                     el.innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
                 } else {
-                    el.innerText = 'No commits found in the repository.';
+                    el.innerText = `No commits found for ${fileName}.`;
                 }
             } catch (error) {
                 console.error('Error fetching the last updated time:', error);
@@ -478,5 +483,4 @@
 </body>
 
 </html>
-
 
