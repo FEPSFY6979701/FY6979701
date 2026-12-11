@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -422,37 +423,51 @@
 
     <!-- Last Modified Time functions -->
     <script>
-        // Change this to your HTML file's exact name and path in the repository
-        const fileName = 'ENG0018.html';
+        // GitHub repository and HTML filename
+        const fileName = 'index.html';
 
         async function getLastUpdatedTime() {
-            const url = `https://api.github.com/repos/nr0025/FY0025/commits?path=${encodeURIComponent(fileName)}&per_page=1`;
+            const url = `https://api.github.com/repos/FEPSFY6979701/FY6979701/commits?path=${encodeURIComponent(fileName)}&per_page=1`;
             const el = document.getElementById('last-updated');
+
             try {
                 const response = await fetch(url, {
                     headers: { 'Accept': 'application/vnd.github.v3+json' }
                 });
+
                 if (!response.ok) {
                     throw new Error(`Error fetching data: ${response.status} - ${response.statusText}`);
                 }
+
                 const commits = await response.json();
+
                 if (commits.length > 0) {
                     const lastCommitDate = new Date(commits[0].commit.committer.date);
                     el.innerText = `Last Modified Time: ${lastCommitDate.toLocaleString()}`;
+                    return true;
                 } else {
                     el.innerText = `No commits found for ${fileName}.`;
+                    return false;
                 }
+
             } catch (error) {
                 console.error('Error fetching the last updated time:', error);
                 el.innerText = 'Error fetching update time. Please check the repository details.';
+                return false;
             }
         }
 
         // Re-fetches the time from the API to verify it
         async function verifyLastUpdatedTime() {
             document.getElementById('last-updated').innerText = 'Verifying...';
-            await getLastUpdatedTime();
-            alert('Last modified time has been successfully verified from GitHub API.');
+
+            const verified = await getLastUpdatedTime();
+
+            if (verified) {
+                alert('Last modified time has been successfully verified from GitHub API.');
+            } else {
+                alert('The last modified time could not be verified. Please check the message on the page.');
+            }
         }
 
         window.addEventListener('load', getLastUpdatedTime);
@@ -462,10 +477,12 @@
     <script>
         function getWordCount(sectionId) {
             const section = document.getElementById(sectionId);
+
             if (!section) {
                 console.warn(`Section "${sectionId}" not found.`);
                 return 0;
             }
+
             const text = section.textContent.trim();
             return text === '' ? 0 : text.split(/\s+/).length;
         }
@@ -474,6 +491,7 @@
             const introCount = getWordCount('Introduction_InText');
             const analysisCount = getWordCount('Analysis_InText');
             const total = introCount + analysisCount;
+
             document.getElementById('totalWordCount').innerText = `Total word count: ${total}`;
         }
 
@@ -483,4 +501,3 @@
 </body>
 
 </html>
-
