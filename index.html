@@ -367,7 +367,6 @@
 
     <div class="section" id="statistics">
         <h2>Document Statistics</h2>
-        <p id="wordcount"></p>
         <p id="totalWordCount"></p>
     </div>
 
@@ -395,19 +394,6 @@
 
             chart.draw(data, options);
         }
-
-        // Document word count (excludes abstract and references)
-        const countedSections = document.querySelectorAll('.counted');
-        let text = '';
-
-        countedSections.forEach(section => {
-            text += ' ' + section.innerText;
-        });
-
-        const wordCount = text.trim().split(/\s+/).filter(w => w.length > 0).length;
-
-        document.getElementById('wordcount').textContent =
-            'Document Word Count (excluding abstract and references): ' + wordCount;
 
         // Fill in access dates with today's date
         const todayDate = new Date().toLocaleDateString('en-GB', {
@@ -501,3 +487,4 @@
 </body>
 
 </html>
+
